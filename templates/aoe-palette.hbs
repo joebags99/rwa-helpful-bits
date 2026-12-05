@@ -1,0 +1,37 @@
+<div class="rwa-hb-aoe-body">
+  {{#unless sequencer}}
+    <p class="notification warning">{{localize "RWAHB.AoE.NoSequencer"}}</p>
+  {{else}}{{#unless jb2a}}
+    <p class="notification warning">{{localize "RWAHB.AoE.NoJB2A"}}</p>
+  {{/unless}}{{/unless}}
+  <p class="hint">{{localize "RWAHB.AoE.Hint"}}</p>
+  <ul class="rwa-hb-aoe-list">
+    {{#each spells}}
+      <li class="rwa-hb-aoe-spell mode-{{mode}}">
+        {{#if variants}}
+          <div class="rwa-hb-aoe-main">
+            <i class="fa-solid {{icon}}"></i>
+            <span class="name">{{name}}</span>
+            <span class="mode">{{modeLabel}}</span>
+          </div>
+          <div class="rwa-hb-aoe-variants">
+            {{#each variants}}
+              <button type="button" data-action="place" data-spell="{{../id}}" data-variant="{{id}}" data-tooltip="{{shapeLabel}}">{{label}}</button>
+            {{/each}}
+          </div>
+        {{else}}
+          <button type="button" class="rwa-hb-aoe-main" data-action="place" data-spell="{{id}}" data-tooltip="{{shapeLabel}}">
+            <i class="fa-solid {{icon}}"></i>
+            <span class="name">{{name}}</span>
+            <span class="shape">{{shapeLabel}}</span>
+            <span class="mode">{{modeLabel}}</span>
+          </button>
+        {{/if}}
+      </li>
+    {{/each}}
+  </ul>
+  <footer class="rwa-hb-aoe-footer">
+    <button type="button" data-action="clear" data-scope="mine"><i class="fa-solid fa-eraser"></i> {{localize "RWAHB.AoE.ClearMine"}}</button>
+    {{#if isGM}}<button type="button" data-action="clear" data-scope="all"><i class="fa-solid fa-trash"></i> {{localize "RWAHB.AoE.ClearAll"}}</button>{{/if}}
+  </footer>
+</div>

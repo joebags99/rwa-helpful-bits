@@ -18,7 +18,11 @@ export const SETTINGS = {
   marksExclusive: "marksExclusive",
   marksPostChat: "marksPostChat",
   marksAnimate: "marksAnimate",
-  repairStatusEffects: "repairStatusEffects"
+  repairStatusEffects: "repairStatusEffects",
+  aoeEnabled: "aoeEnabled",
+  aoeToolbar: "aoeToolbar",
+  aoeInstantDuration: "aoeInstantDuration",
+  aoeDaylightLight: "aoeDaylightLight"
 };
 
 export function get(key) {
@@ -124,6 +128,25 @@ export function registerSettings() {
   });
 
   register(SETTINGS.marksAnimate, {
+    scope: "world", config: true, type: Boolean, default: true
+  });
+
+  /* ---------------- Spell AoE palette ---------------- */
+
+  register(SETTINGS.aoeEnabled, {
+    scope: "world", config: true, type: Boolean, default: true, requiresReload: true
+  });
+
+  register(SETTINGS.aoeToolbar, {
+    scope: "client", config: true, type: Boolean, default: true, requiresReload: true
+  });
+
+  register(SETTINGS.aoeInstantDuration, {
+    scope: "world", config: true, type: Number, default: 15,
+    range: { min: 3, max: 120, step: 1 }
+  });
+
+  register(SETTINGS.aoeDaylightLight, {
     scope: "world", config: true, type: Boolean, default: true
   });
 }

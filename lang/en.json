@@ -69,6 +69,22 @@
       "marksAnimate": {
         "Name": "Animate marks",
         "Hint": "Play the Hunter's Mark animation on marked tokens (needs Sequencer + JB2A, or Token Magic FX)."
+      },
+      "aoeEnabled": {
+        "Name": "Spell AoE palette",
+        "Hint": "Adds a Spell AoE button to the Regions (templates) and Token toolbars. It places a measured template for popular area spells and plays a JB2A animation on it (needs Sequencer + JB2A for the animation; the template works without them)."
+      },
+      "aoeToolbar": {
+        "Name": "Show the Spell AoE toolbar button",
+        "Hint": "Per user. The palette can also be opened from a macro: game.modules.get(\"rwa-helpful-bits\").api.aoe.open()"
+      },
+      "aoeInstantDuration": {
+        "Name": "Instant spell animation length (seconds)",
+        "Hint": "How long the looping part of an instantaneous spell (Fireball embers, Beacon of Hope glow) keeps playing after the burst. The template itself stays until it is deleted."
+      },
+      "aoeDaylightLight": {
+        "Name": "Daylight adds a light source",
+        "Hint": "When a GM places Daylight, also create an ambient light (60 ft bright, 120 ft dim) at the template. It is removed with the template."
       }
     },
     "AnimationConfig": {
@@ -91,6 +107,34 @@
       "Unknown": "No Hunter's Mark is configured for \"{name}\". Add it in the module settings.",
       "NoTarget": "Target or select a token first.",
       "NoPermission": "You don't have permission to modify {name}."
+    },
+    "AoE": {
+      "Title": "Spell AoE Palette",
+      "Tool": "Spell AoE palette",
+      "Hint": "Click a spell, then click on the map to place its template. Scroll to rotate cones and lines; right-click or Escape cancels. Delete the template to end its animation.",
+      "HoverToken": "{spell}: hover the caster's token and click to attach the aura to it.",
+      "NeedToken": "Hover a token before clicking so the aura is attached to it.",
+      "UnknownSpell": "No spell with id \"{id}\" is defined in the AoE palette.",
+      "Unsupported": "Template placement needs Foundry v14 or later.",
+      "CreateFailed": "The template could not be created. You may not have permission to create templates on this scene.",
+      "NoSequencer": "Sequencer is not active, so templates will be placed without animations.",
+      "NoJB2A": "No JB2A module is active, so templates will be placed without animations.",
+      "ClearMine": "Remove my templates",
+      "ClearAll": "Remove all spell templates",
+      "Cleared": "Removed {count} spell template(s).",
+      "Mode": {
+        "instant": "Instant",
+        "lingering": "Lingers",
+        "aura": "Aura"
+      },
+      "Shape": {
+        "circle": "{size} {units} radius",
+        "emanation": "{size} {units} emanation",
+        "cone": "{size} {units} cone",
+        "line": "{size} {units} line, {width} {units} wide",
+        "rectangle": "{size} {units} cube",
+        "ring": "{size} {units} radius ring"
+      }
     }
   }
 }

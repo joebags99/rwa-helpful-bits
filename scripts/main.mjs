@@ -7,9 +7,11 @@ import * as marks from "./marks.mjs";
 import { DEFAULT_ANIMATIONS } from "./animation-defaults.mjs";
 import { maybeRepair, repairStatusEffects } from "./repair.mjs";
 import { CONDITION_TEXT } from "./condition-text.mjs";
+import * as aoe from "./aoe.mjs";
 
 Hooks.once("init", () => {
   registerSettings();
+  if ( game.settings.get(MODULE_ID, "aoeEnabled") ) aoe.registerAoeHooks();
   log("Initialized");
 });
 
@@ -42,7 +44,9 @@ Hooks.once("ready", () => {
     getAnimationMap: animations.getAnimationMap,
     defaultAnimations: DEFAULT_ANIMATIONS,
     debugHud,
-    repairStatusEffects
+    repairStatusEffects,
+    // Spell AoE palette
+    aoe: aoe.aoeApi
   };
   log("Ready", { sequencer: animations.hasSequencer(), tokenMagic: animations.hasTokenMagic() });
 });

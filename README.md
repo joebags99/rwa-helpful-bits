@@ -50,6 +50,40 @@ The *Hunter's Marks* setting (one per line as `Name|color` or `Name|color|animat
   Hunter's Mark only ever has one quarry.
 - Colours: red, orange, yellow, green, blue, purple, pink, white. Reload after editing the list.
 
+### 5. Spell AoE palette
+A **wand button** on the Regions (templates) and Token toolbars opens a palette of popular area spells. Click a spell,
+click on the map, and a measured template is placed with a JB2A animation on it. Works for the GM and for players
+(handy when character sheets live on D&D Beyond rather than in Foundry).
+
+| Spell | Template | Animation |
+| --- | --- | --- |
+| Wall of Fire | 60 ft line **or** 10 ft radius ring | Burning wall / ring, until the template is deleted |
+| Fireball | 20 ft radius | Explosion, then embers for the instant duration |
+| Spirit Guardians | 15 ft emanation, follows the caster | Spirit ring around the token until the template is deleted |
+| Hunger of Hadar | 20 ft radius | Darkness and tentacles until the template is deleted |
+| Thunder Step | 10 ft radius | Thunder burst |
+| Beacon of Hope | 30 ft radius | Holy burst, then a glow for the instant duration |
+| Crusader's Mantle | 30 ft emanation, follows the caster | Holy glow around the token until the template is deleted |
+| Guardian of Faith | 10 ft radius | Spectral guardian and ward until the template is deleted |
+| Burning Hands | 15 ft cone | Flame cone |
+| Daylight | 60 ft radius | Soft light; a GM also gets an ambient light (60 ft bright / 120 ft dim) that is removed with the template |
+| Slow | 40 ft cube | Transmutation circle until the template is deleted |
+
+- **Instant** spells play their burst, keep a loop going for the *Instant spell animation length* (default 15 s),
+  then fade. The template stays on the map until someone deletes it.
+- **Lingering** spells keep their animation until the template is deleted. **Auras** attach the template to the
+  token under the cursor and follow it.
+- Scroll to rotate cones and lines while placing; right-click or Escape cancels. Templates are visible to everyone
+  and highlight the grid squares they cover.
+- Each animation names a Patreon JB2A file first and a free-pack fallback. Without Sequencer or JB2A the template is
+  still placed, just without the animation.
+- Needs Foundry v14 (where measured templates became Regions).
+
+Macros: `api.aoe.open()` opens the palette, `api.aoe.place("fireball")` or `api.aoe.place("wall-of-fire", { variant: "ring" })`
+starts placement directly, and `api.aoe.clear()` removes your spell templates on the scene. Spell ids are the names in
+kebab-case (`spirit-guardians`, `hunger-of-hadar`, `thunder-step`, `beacon-of-hope`, `crusaders-mantle`,
+`guardian-of-faith`, `burning-hands`, `daylight`, `slow`).
+
 ## Macros
 Everything is exposed on `game.modules.get("rwa-helpful-bits").api`. A one-line macro per hunter is the usual setup;
 it toggles the mark on the targeted tokens (or the selected ones if nothing is targeted):
