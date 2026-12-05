@@ -209,22 +209,35 @@ export async function animateRegion(region, spell, variant) {
   const name = effectName(region.id);
   const instant = spell.mode === "instant";
   const holdMs = Math.max(1, settings.get(settings.SETTINGS.aoeInstantDuration) ?? 15) * 1000;
-  const aura = shape.type === "emanation";
-  const token = aura ? canvas.scene.tokens.get(region.attachment?.token)?.object : null;
+  const emanation = shape.type === "emanation";
+  const tokenId = region.attachment?.token ?? region.attachment?.tokenId ?? null;
+  const tokenDoc = emanation && tokenId ? canvas.scene.tokens.get(tokenId) : null;
+  const token = tokenDoc?.object ?? null;
+  // Auras attach to the token; anything else (including an aura whose token cannot be found) to the template.
+  const aura = emanation && !!token;
   const target = aura ? token : (region.object ?? region);
-  if ( !target ) return;
+  if ( !target ) {
+    warn(`No target to animate ${spell.name} on`, { regionId: region.id, tokenId });
+    return;
+  }
 
   // Size, in grid squares, of the area the loop should cover.
   let extent;
-  if ( aura ) {
-    const radiusGrid = shape.radius / canvas.scene.grid.size;
-    const tokenGrid = Math.max(token.document.width, token.document.height);
-    extent = { width: radiusGrid * 2 + tokenGrid, height: radiusGrid * 2 + tokenGrid };
+  const g = canvas.scene.grid.size;
+  if ( emanation ) {
+    const radiusGrid = (shape.radius ?? 0) / g;
+    const baseGrid = aura
+      ? Math.max(tokenDoc.width ?? 1, tokenDoc.height ?? 1)
+      : Math.max((shape.base?.width ?? 1), (shape.base?.height ?? 1));
+    extent = { width: radiusGrid * 2 + baseGrid, height: radiusGrid * 2 + baseGrid };
   } else extent = shapeExtentGrid(shape);
   const directional = (shape.type === "cone") || (shape.type === "line");
+  log(`AoE: animating ${spell.name}`, { mode: spell.mode, shape: shape.type, aura, tokenId, extent,
+    files: (variant.effects ?? []).map(f => resolveFile(f)) });
 
   const seq = new Sequence(MODULE_ID);
   let played = 0;
+  try {
   for ( const fx of variant.effects ?? [] ) {
     const file = resolveFile(fx);
     if ( !file ) {
@@ -263,6 +276,10 @@ export async function animateRegion(region, spell, variant) {
     if ( fx.tint ) e.tint(fx.tint);
     played++;
   }
+  } catch(err) {
+    warn(`Could not build the ${spell.name} animation`, err);
+    return;
+  }
   if ( !played ) return;
   try {
     await seq.play();
@@ -295,6 +312,11 @@ function regionCenter(region) {
     case "rectangle": return { x: shape.x + shape.width / 2, y: shape.y + shape.height / 2 };
     case "cone":
     case "line": return { x: shape.x, y: shape.y };
+    case "emanation": {
+      const b = shape.base ?? {};
+      const g = canvas.scene.grid.size;
+      return { x: (b.x ?? 0) + ((b.width ?? 1) * g) / 2, y: (b.y ?? 0) + ((b.height ?? 1) * g) / 2 };
+    }
     default: return { x: shape.x, y: shape.y };
   }
 }
